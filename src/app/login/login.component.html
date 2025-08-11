@@ -1,0 +1,26 @@
+<div class="login-container">
+  <div>
+    <h2>Prijava</h2>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <div>
+        <label for="username">Uporabniško ime:</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username"
+          [(ngModel)]="username" 
+          required 
+          
+          placeholder="Vnesite uporabniško ime">
+      </div>
+      
+      <div *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      
+      <button type="submit" [disabled]="!loginForm.form.valid">
+        Prijavi se
+      </button>
+    </form>
+  </div>
+</div>

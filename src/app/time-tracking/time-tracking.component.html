@@ -1,0 +1,54 @@
+<div class="page-container">
+  <header class="header">
+    <h1>Pregled časov za uporabnika {{ currentUser }}</h1>
+    <nav class="header-nav">
+      <a routerLink="/home">Domov</a>
+      <a routerLink="/page1">Stran 1</a>
+      <a routerLink="/page2">Stran 2</a>
+      <a routerLink="/page3">Stran 3</a>
+      <button class="logout-btn" (click)="logout()">Odjavi se</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="content-card">
+      <div class="summary-section">
+        <div class="total-time">
+          <span class="total-label">Skupni čas:</span>
+          <span class="total-value">{{ formatTime(getTotalTime()) }}</span>
+        </div>
+      </div>
+
+      <div class="table-section">
+        <div class="table-container">
+          <table class="time-table">
+            <thead>
+              <tr>
+                <th>Stran</th>
+                <th>Preživeti čas</th>
+                <th>Delež</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let page of pages; trackBy: trackByPage" 
+                  [class.current-page]="page === 'time-tracking'">
+                <td class="page-name">
+                  {{ getPageDisplayName(page) }}
+                  <span *ngIf="page === 'time-tracking'" class="current-indicator">
+                    (trenutna stran)
+                  </span>
+                </td>
+                <td class="time-value">{{ formatTime(timeData[page][1]) }}</td>
+                <td class="percentage">
+                  <div class="progress-bar">
+                    <span class="percentage-text">{{ getPercentage(page) | number:'1.1-1' }}%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

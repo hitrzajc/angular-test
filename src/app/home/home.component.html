@@ -1,0 +1,26 @@
+<div class="home-container">
+  <header class="header">
+    <h1>Dobrodošli, {{ currentUser }}!</h1>
+    <button class="logout-btn" (click)="logout()">Odjavi se</button>
+  </header>
+
+  <main class="main-content">
+    <nav class="navigation">
+      <h3>Navigacija po straneh</h3>
+      <div class="nav-buttons">
+        <a routerLink="/page1" class="nav-btn">
+          Stran 1
+        </a>
+        <a routerLink="/page2" class="nav-btn">
+          Stran 2
+        </a>
+        <a routerLink="/page3" class="nav-btn">
+          Stran 3
+        </a>
+        <a routerLink="/time-tracking" class="nav-btn">
+          Pregled časov
+        </a>
+      </div>
+    </nav>
+  </main>
+</div>
